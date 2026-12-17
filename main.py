@@ -13,6 +13,7 @@ from inference_service import inference_service
 from solution_service import solution_service
 from config import settings
 from math_input import InputRefused, extract_derivative_target, extract_equation, parse_math, single_variable, solve_equation
+from language_detect import detect_language
 
 # Setup logging
 logging.basicConfig(level=logging.INFO)
@@ -146,7 +147,7 @@ async def reason_endpoint(request: ReasonRequest):
         # 1. HANDLE PROGRAMMING QUERIES
         # ----------------------------------------------------
         if is_coding:
-            language = "javascript" if any(js_kw in prompt_lower for js_kw in ["javascript", "js", "typescript", "ts"]) else "python"
+            language = detect_language(request.prompt)
 
             # Query ChromaDB Vector Database for local context
             context_results = vector_service.query(request.prompt, n_results=2)
