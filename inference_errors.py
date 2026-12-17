@@ -1,18 +1,25 @@
 class InferenceError(Exception):
     """Base class: every failure is a distinct, labelled outcome."""
 
+    code = "inference_error"
+    user_message = "Something went wrong while generating the answer."
 
-class OllamaUnavailable(InferenceError):
-    """Connection refused or HTTP error."""
+
+class ModelUnreachable(InferenceError):
+    code = "model_unreachable"
+    user_message = "Can't reach the local model. Is Ollama running? Try `ollama serve`."
 
 
-class OllamaTimeout(InferenceError):
-    """The request exceeded the configured timeout."""
+class ModelTimeout(InferenceError):
+    code = "model_timeout"
+    user_message = "The model took too long. Try a shorter question."
 
 
 class TruncatedOutput(InferenceError):
-    """done_reason was 'length': the token cap cut the answer off."""
+    code = "truncated_output"
+    user_message = "The answer was cut off. Try again or ask in smaller steps."
 
 
 class InvalidModelOutput(InferenceError):
-    """Output was not valid JSON, or a required field was missing or empty."""
+    code = "invalid_output"
+    user_message = "The model's answer couldn't be read. Retrying may help."
