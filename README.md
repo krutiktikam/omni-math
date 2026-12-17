@@ -1,9 +1,9 @@
 # OmniMath-Local
 
-Local-first backend and CLI for math and programming questions. FastAPI API, a
-Pydantic-validated response model, Ollama (deepseek-r1:1.5b, Q4_K_M) for model
-calls, ChromaDB retrieval (all-MiniLM-L6-v2), SymPy for math, and syntax/lint
-checks for code. Developed on an RTX 3050 (4 GB), Windows.
+Local-first backend and CLI for math and programming questions. FastAPI API,
+Ollama (deepseek-r1:1.5b, Q4_K_M) for model calls, ChromaDB retrieval
+(all-MiniLM-L6-v2), SymPy for math, and syntax/lint checks for code.
+Developed on an RTX 3050 (4 GB), Windows.
 
 > **Status: work in progress.** No accuracy, latency or memory figures are
 > published yet. They will be added to `docs/results.md` once an evaluation
@@ -13,28 +13,43 @@ checks for code. Developed on an RTX 3050 (4 GB), Windows.
 - **Derivatives and polynomial equations in one unknown** are computed with
   SymPy. Equation roots are checked by substitution. Responses carry
   `status: computed` and `llm_used: false`.
-- **Input guard:** ambiguous or non-math input is refused with a reason
-  instead of being guessed (see `math_input.py`, `tests/test_math_input.py`).
-- **Programming questions:** retrieval over a local ChromaDB index,
-  code generation via Ollama (often falls back to retrieved text, see limitations),
-  and Python syntax (`ast`) plus Ruff lint checks.
+- **Input guard:** ambiguous or non-math input (English words, undefined
+  functions, more than one variable) is refused with a reason instead of being
+  guessed. See `math_input.py` and `tests/test_math_input.py`.
+- **Strict model-output parsing:** `inference_parsing.py` and
+  `inference_errors.py` turn an Ollama reply into a validated result or a typed
+  error (truncated, invalid, missing field). Tested offline against recorded
+  model responses in `tests/fixtures/`.
+- **Programming questions:** retrieval over a local ChromaDB index, code
+  generation via Ollama (can be slow and fall back to retrieved text, see
+  limitations), and Python syntax (`ast`) plus Ruff lint checks.
 - **CLI** (`chat.py`): `/setlang`, `/explain`, `/example`, free-form math.
 
 ## Current limitations
-- The language model is **not** used on the math route yet.
+- The language model is **not** used on the math route yet. The strict parser
+  exists but is not wired into `/inference/reason`.
 - `/explain` for common concepts returns curated text, not model output.
-  Related-concept and complexity fields were removed or are unverified.
 - Code checks cover syntax and lint only. They do not prove the code is correct.
-- Generated code can time out and fall back to retrieved text.
-- Only `tests/test_math_input.py` contains assertions that can fail. The rest of
-  the suite is being rebuilt.
+- Code generation has no token cap and can exceed the 40 s server timeout, in
+  which case the answer falls back to retrieved text.
+- Only `tests/test_math_input.py` and `tests/test_inference_parsing.py` are
+  known to catch regressions. The rest of the suite is being rebuilt, and some
+  files need a running server.
 - No pinned requirements file, no CI and no Docker image yet.
-- The API currently binds to all interfaces. Run it only on a trusted network.
+- The API binds to all interfaces. Run it only on a trusted network.
+- No project licence file yet.
 
 ## Run (development)
     ollama pull deepseek-r1:1.5b
     python main.py      # API on port 8000
     python chat.py      # CLI
+
+On Windows, use `127.0.0.1` instead of `localhost` for local URLs. In
+measurements on the development machine, `localhost` added about 2 s per
+request.
+
+## Tests (offline, no GPU)
+    python -m pytest tests/test_math_input.py tests/test_inference_parsing.py -q
 
 ## Architecture
 ```mermaid
