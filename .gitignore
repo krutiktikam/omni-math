@@ -20,3 +20,5 @@ Thumbs.db
 *.log
 .health_gate_check
 GEMINI.md
+
+.vscode/
