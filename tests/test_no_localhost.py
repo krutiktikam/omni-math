@@ -19,9 +19,9 @@ def test_no_localhost_urls_in_tracked_python_files():
         if not rel_path:
             continue
         file_path = (repo_root / rel_path).resolve()
-        if file_path == this_file:
+        if file_path == this_file or not file_path.is_file():
             continue
-        content = file_path.read_text(encoding="utf-8")
+        content = file_path.read_text(encoding="utf-8", errors="replace")
         for line_no, line in enumerate(content.splitlines(), start=1):
             if "://localhost" in line:
                 offenders.append(f"{rel_path}:{line_no}")
