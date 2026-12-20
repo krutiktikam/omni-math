@@ -67,7 +67,7 @@ def test_explain_command_structure():
         }
 
         response = requests.post(
-            "http://localhost:8000/inference/reason",
+            "http://127.0.0.1:8000/inference/reason",
             json=payload,
             timeout=10
         )
@@ -107,7 +107,7 @@ def test_example_command_structure():
         }
 
         response = requests.post(
-            "http://localhost:8000/inference/reason",
+            "http://127.0.0.1:8000/inference/reason",
             json=payload,
             timeout=10
         )

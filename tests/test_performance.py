@@ -6,7 +6,7 @@ import statistics
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 # Configuration
-API_URL = "http://localhost:8000/inference/reason"
+API_URL = "http://127.0.0.1:8000/inference/reason"
 LIGHT_LOAD_REQUESTS = 5
 LIGHT_LOAD_CONCURRENCY = 1
 MEDIUM_LOAD_REQUESTS = 10
@@ -161,7 +161,7 @@ def main():
 
     # First, check if the server is reachable
     try:
-        response = requests.get("http://localhost:8000/docs", timeout=5)
+        response = requests.get("http://127.0.0.1:8000/docs", timeout=5)
         if response.status_code != 200:
             raise Exception("Server not responding correctly")
         print("Server is reachable.")
