@@ -9,7 +9,7 @@ Read .agent/MEMORY.md and the newest 5 entries of .agent/ERRORS.md before anythi
 
 ## Verify
 - One command: `.\check.ps1`, run in the Python environment that has the app's dependencies and pytest.
-- Checks it runs: `python -m pytest tests/test_math_input.py tests/test_inference_parsing.py -q` (offline, no GPU; from the README "Tests" section).
+- Checks it runs: `python -m pytest tests/test_math_input.py tests/test_inference_parsing.py tests/test_no_localhost.py -q` (offline, no GPU; from the README "Tests" section).
 - The rest of tests/ is being rebuilt and some files need a running server, so they are not part of check.ps1 (README).
 - No linter config, CI or pinned requirements exist yet (README). Do not add them unless asked.
 

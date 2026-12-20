@@ -12,7 +12,7 @@ function Step([string]$Name, [scriptblock]$Cmd) {
   if ($LASTEXITCODE -ne 0) { Write-Host "FAILED: $Name"; $script:failed = $true }
 }
 
-Step "offline tests" { python -m pytest tests/test_math_input.py tests/test_inference_parsing.py -q }
+Step "offline tests" { python -m pytest tests/test_math_input.py tests/test_inference_parsing.py tests/test_no_localhost.py -q }
 
 if ($script:failed) { Write-Host "CHECKS FAILED"; exit 1 }
 Write-Host "ALL CHECKS PASSED"

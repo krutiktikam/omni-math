@@ -7,7 +7,7 @@ import time
 
 import httpx
 
-URL = "http://localhost:11434/api/chat"
+URL = "http://127.0.0.1:11434/api/chat"
 OUT = pathlib.Path("tests/fixtures/raw")
 
 PROMPTS = {

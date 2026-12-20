@@ -141,7 +141,7 @@ def main():
     # First check if server is running
     try:
         import requests
-        response = requests.get("http://localhost:8000/docs", timeout=5)
+        response = requests.get("http://127.0.0.1:8000/docs", timeout=5)
         if response.status_code != 200:
             raise Exception("Server not responding correctly")
         print("PASS: Backend server is running\n")

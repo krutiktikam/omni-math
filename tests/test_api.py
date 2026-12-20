@@ -1,7 +1,7 @@
 import urllib.request
 import json
 
-url = "http://localhost:8000/inference/reason"
+url = "http://127.0.0.1:8000/inference/reason"
 headers = {"Content-Type": "application/json"}
 
 def run_test(name, payload):
