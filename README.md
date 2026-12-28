@@ -49,7 +49,7 @@ measurements on the development machine, `localhost` added about 2 s per
 request.
 
 ## Tests (offline, no GPU)
-    python -m pytest tests/test_math_input.py tests/test_inference_parsing.py -q
+    python -m pytest tests/test_math_input.py tests/test_inference_parsing.py tests/test_inference_errors.py tests/test_inference_request.py tests/test_language_detect.py tests/test_no_localhost.py -q
 
 ## Architecture
 ```mermaid
